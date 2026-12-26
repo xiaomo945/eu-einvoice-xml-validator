@@ -2,7 +2,7 @@
   "name": "eu-einvoice-xml-validator",
   "displayName": "EU E-Invoice & XRechnung XML Validator",
   "description": "Zero-upload local XML validator for German XRechnung 3.0, ZUGFeRD, Peppol BIS 3.0 & EN 16931 (UBL 2.1 / CII) ahead of Jan 1, 2027 §14 UStG mandate, with optional live KoSIT API & SARIF export.",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "publisher": "flyinghippo",
   "license": "MIT",
   "repository": {
@@ -44,7 +44,8 @@
     "onCommand:euEinvoiceValidator.copyExpenseNote",
     "onView:euEinvoiceValidatorView",
     "workspaceContains:**/*.xml",
-    "workspaceContains:**/package.json"
+    "workspaceContains:**/package.json",
+    "onLanguage:xml"
   ],
   "main": "./src/extension.js",
   "scripts": {

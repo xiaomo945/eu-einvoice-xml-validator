@@ -216,12 +216,12 @@ function activate(context) {
 
   function updateStatusBar(audit) {
     const m = audit.metrics;
-    const errs = m.criticalCount + m.highCount;
+    const errs = m.criticalCount + m.highCount + m.warnCount;
     if (m.invoiceCount === 0) {
       statusBar.text = '$(file-code) XRechnung Ready';
       statusBar.backgroundColor = undefined;
     } else if (errs > 0) {
-      statusBar.text = `$(warning) XRechnung: ${errs} Error${errs === 1 ? '' : 's'}`;
+      statusBar.text = `$(warning) XRechnung: ${errs} Error${errs === 1 ? '' : 's'} (Fix)`;
       statusBar.backgroundColor = new vscode.ThemeColor('statusBarItem.warningBackground');
     } else {
       statusBar.text = `$(check) XRechnung: ${m.invoiceCount} Valid`;
@@ -232,7 +232,19 @@ function activate(context) {
   async function runLocalScan() {
     const folders = vscode.workspace.workspaceFolders || [];
     const root = folders[0]?.uri?.fsPath || '';
-    const audit = root ? scanWorkspace(root) : summarizeAudit([], []);
+    let audit = root ? scanWorkspace(root) : summarizeAudit([], []);
+    if (audit.invoiceFiles.length === 0) {
+      const doc = vscode.window.activeTextEditor?.document;
+      if (doc && doc.uri?.scheme === 'file' && (isSupportedFile(doc.uri.fsPath) || doc.languageId === 'xml')) {
+        const xmlText = doc.getText();
+        if (isEinvoiceXmlText(xmlText)) {
+          const res = validateEinvoiceXmlLocal(doc.uri.fsPath, xmlText);
+          if (res.isEinvoice) {
+            audit = summarizeAudit([{ filePath: doc.uri.fsPath, xmlText, ...res }], res.findings);
+          }
+        }
+      }
+    }
     const key = await context.secrets.get(SECRET_KEY_ID);
     publishDiagnostics(diagnostics, audit);
     updateStatusBar(audit);
@@ -244,12 +256,68 @@ function activate(context) {
     vscode.commands.registerCommand('euEinvoiceValidator.scanWorkspace', async () => {
       const { audit } = await runLocalScan();
       const m = audit.metrics;
-      vscode.window.showInformationMessage(
-        `EU E-Invoice Validator: ${m.invoiceCount} XML invoice(s) | ${m.criticalCount} CRITICAL, ${m.highCount} HIGH, ${m.warnCount} WARN.`,
-      );
-      if (m.invoiceCount > 0) {
-        maybePromptForReview(context);
+      const total = m.criticalCount + m.highCount + m.warnCount;
+      if (m.invoiceCount === 0 || total === 0) {
+        vscode.window.showInformationMessage(
+          m.invoiceCount === 0
+            ? 'No UBL 2.1 or UN/CEFACT CII XML invoice files found in workspace or active editor.'
+            : `EU E-Invoice Validator: ${m.invoiceCount} XML invoice(s) passed all local EN 16931 / XRechnung checks.`,
+        );
+        if (m.invoiceCount > 0) maybePromptForReview(context);
+        return;
       }
+
+      const pick = await vscode.window.showQuickPick(
+        [
+          {
+            label: `$(eye) Preview EN 16931 / XRechnung 3.0 Fix Checklist (${total} error${total === 1 ? '' : 's'})`,
+            description: 'Local repair checklist for BT-10, BR-DE-2, IBAN Mod-97 & BR-CO-15',
+            action: 'preview',
+          },
+          {
+            label: '$(cloud) Run Live German KoSIT / Peppol API Check (3 free/day)',
+            description: 'einvoice-api.tryouraitools.com ($9/30d Starter Pass for 1,000 checks)',
+            action: 'live',
+          },
+          {
+            label: '$(globe) Open Free Browser Peppol & XRechnung Validator',
+            description: 'tryouraitools.com/tools/peppol-en16931-xml-validator/',
+            action: 'web',
+          },
+          {
+            label: '$(key) Unlock $9 Starter Pass (1,000 checks) or Enter ch_... Key',
+            description: 'Instant Creem PDF/VAT receipt, 1-field activation',
+            action: 'upgrade',
+          },
+          {
+            label: '$(note) Copy 60s Manager Expense Note',
+            description: 'Company card reimbursement wording + Creem VAT receipt',
+            action: 'expense',
+          },
+        ],
+        {
+          placeHolder: `EU E-Invoice: ${m.invoiceCount} invoice(s) | ${m.criticalCount} CRIT, ${m.highCount} HIGH - Choose action`,
+        },
+      );
+      if (!pick) return;
+      if (pick.action === 'preview') {
+        const doc = await vscode.workspace.openTextDocument({
+          language: 'markdown',
+          content: buildAuditMarkdownReport(audit),
+        });
+        await vscode.window.showTextDocument(doc, { preview: true });
+      } else if (pick.action === 'live') {
+        await vscode.commands.executeCommand('euEinvoiceValidator.runLiveValidation');
+      } else if (pick.action === 'web') {
+        vscode.env.openExternal(
+          vscode.Uri.parse('https://tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=openvsx&utm_medium=ext&utm_campaign=einvoice_ext'),
+        );
+      } else if (pick.action === 'upgrade') {
+        await showUpgradePicker();
+      } else if (pick.action === 'expense') {
+        await vscode.commands.executeCommand('euEinvoiceValidator.copyExpenseNote');
+      }
+      if (m.invoiceCount > 0) maybePromptForReview(context);
     }),
   );
 
@@ -354,9 +422,19 @@ function activate(context) {
 
   context.subscriptions.push(
     vscode.workspace.onDidSaveTextDocument((doc) => {
-      if (isSupportedFile(doc.uri.fsPath) && isEinvoiceXmlText(doc.getText())) {
-        const res = validateEinvoiceXmlLocal(doc.uri.fsPath, doc.getText());
-        if (res.isEinvoice) runLocalScan();
+      if ((isSupportedFile(doc.uri.fsPath) || doc.languageId === 'xml') && isEinvoiceXmlText(doc.getText())) {
+        runLocalScan();
+      }
+    }),
+    vscode.workspace.onDidOpenTextDocument((doc) => {
+      if (doc.uri?.scheme === 'file' && (isSupportedFile(doc.uri.fsPath) || doc.languageId === 'xml') && isEinvoiceXmlText(doc.getText())) {
+        runLocalScan();
+      }
+    }),
+    vscode.window.onDidChangeActiveTextEditor((editor) => {
+      const doc = editor?.document;
+      if (doc && doc.uri?.scheme === 'file' && (isSupportedFile(doc.uri.fsPath) || doc.languageId === 'xml')) {
+        runLocalScan();
       }
     }),
   );

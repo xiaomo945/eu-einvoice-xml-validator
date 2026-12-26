@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4 (2026-12-26)
+- Added lazy `onLanguage:xml` activation + active/opened XML file auto-scan so opening a single e-invoice file highlights XRechnung/EN 16931 errors in the Status Bar with zero popups.
+- Upgraded Status Bar click action into a 1-click Repair Checklist Preview, Live KoSIT Validation, Browser Peppol Validator, and $9 Pass / Expense Note QuickPick.
+
 ## 1.0.3 (2026-12-26)
 - Replaced `onStartupFinished` with lazy `workspaceContains` (`*.xml`, `package.json`) and command/view triggers for instant status bar validation status.
 - Added 1-click `EU E-Invoice: Copy Manager Expense Note` command in Sidebar, quota prompt, and Command Palette for Creem VAT/PDF reimbursement.
