@@ -26,6 +26,8 @@ const REVIEW_COUNT_KEY = 'euEinvoiceValidator.successCount';
 const REVIEW_DISMISSED_KEY = 'euEinvoiceValidator.reviewDismissed';
 const OPEN_VSX_REVIEW_URL = 'https://open-vsx.org/extension/flyinghippo/eu-einvoice-xml-validator/reviews';
 const VSCODE_REVIEW_URL = 'https://marketplace.visualstudio.com/items?itemName=flyinghippo.eu-einvoice-xml-validator&ssr=false#review-details';
+const EINVOICE_EXPENSE_NOTE =
+  'Subject: Compliance Approval - EU E-Invoice & XRechnung Validator ($9 Pass / $49/mo Creem VAT Receipt)\n\nHi Manager,\nGermany 2027 § 14 UStG E-Rechnung rules mandate EN 16931 / XRechnung 3.0 compliance. Can I expense the $9 30-Day Starter Pass (1,000 live KoSIT/EN 16931 checks) or $49/mo Pro via Creem? Instant PDF/VAT receipt included.';
 
 async function maybePromptForReview(context) {
   try {
@@ -100,6 +102,10 @@ class EinvoiceTreeProvider {
       new EinvoiceItem('Run Live EN 16931 API + SARIF Export', 'Full KoSIT XRechnung 3.0 & IBAN/VAT rules', {
         command: 'euEinvoiceValidator.runLiveValidation',
         title: 'Live Validation & Export',
+      }),
+      new EinvoiceItem('Copy Manager Expense Note', 'Company card + instant Creem PDF/VAT receipt', {
+        command: 'euEinvoiceValidator.copyExpenseNote',
+        title: 'Copy Manager Expense Note',
       }),
     ];
 
@@ -289,6 +295,10 @@ function activate(context) {
 
   context.subscriptions.push(
     vscode.commands.registerCommand('euEinvoiceValidator.openUpgrade', showUpgradePicker),
+    vscode.commands.registerCommand('euEinvoiceValidator.copyExpenseNote', async () => {
+      await vscode.env.clipboard.writeText(EINVOICE_EXPENSE_NOTE);
+      vscode.window.showInformationMessage('Copied Manager Expense Note + Creem PDF/VAT receipt wording to clipboard.');
+    }),
   );
 
   context.subscriptions.push(
@@ -314,9 +324,11 @@ function activate(context) {
               'Free sandbox limit (3/day) reached on einvoice-api.tryouraitools.com. Unlock 1,000 live EN 16931 / XRechnung 3.0 checks with the $9 30-Day Starter Pass.',
               'Get $9 Starter Pass',
               'Enter License Key',
+              'Copy Expense Note',
             );
             if (choice === 'Get $9 Starter Pass') await showUpgradePicker();
             if (choice === 'Enter License Key') await vscode.commands.executeCommand('euEinvoiceValidator.activateKey');
+            if (choice === 'Copy Expense Note') await vscode.commands.executeCommand('euEinvoiceValidator.copyExpenseNote');
             break;
           }
           vscode.window.showWarningMessage(`Live validation skipped for ${path.basename(inv.filePath)}: ${err.message}`);

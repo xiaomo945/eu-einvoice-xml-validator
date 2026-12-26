@@ -2,7 +2,7 @@
   "name": "eu-einvoice-xml-validator",
   "displayName": "EU E-Invoice & XRechnung XML Validator",
   "description": "Zero-upload local XML validator for German XRechnung 3.0, ZUGFeRD, Peppol BIS 3.0 & EN 16931 (UBL 2.1 / CII) ahead of Jan 1, 2027 §14 UStG mandate, with optional live KoSIT API & SARIF export.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "publisher": "flyinghippo",
   "license": "MIT",
   "repository": {
@@ -36,7 +36,15 @@
     "shopify-eu"
   ],
   "activationEvents": [
-    "onStartupFinished"
+    "onCommand:euEinvoiceValidator.scanWorkspace",
+    "onCommand:euEinvoiceValidator.runLiveValidation",
+    "onCommand:euEinvoiceValidator.activateKey",
+    "onCommand:euEinvoiceValidator.openUpgrade",
+    "onCommand:euEinvoiceValidator.clearKey",
+    "onCommand:euEinvoiceValidator.copyExpenseNote",
+    "onView:euEinvoiceValidatorView",
+    "workspaceContains:**/*.xml",
+    "workspaceContains:**/package.json"
   ],
   "main": "./src/extension.js",
   "scripts": {
@@ -82,6 +90,10 @@
       {
         "command": "euEinvoiceValidator.clearKey",
         "title": "EU E-Invoice: Clear Saved Pro Key"
+      },
+      {
+        "command": "euEinvoiceValidator.copyExpenseNote",
+        "title": "EU E-Invoice: Copy Manager Expense Note (Company Card / VAT Receipt)"
       }
     ]
   }

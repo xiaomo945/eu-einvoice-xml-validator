@@ -6,7 +6,9 @@ const path = require('node:path');
 const LIVE_VALIDATE_API_URL = 'https://einvoice-api.tryouraitools.com/v1/validate/peppol-en16931';
 const KEY_CLAIM_URL = 'https://einvoice-api.tryouraitools.com/claim';
 const KEY_CLAIM_API_URL = 'https://einvoice-api.tryouraitools.com/v1/keys/claim';
-const DE_ERECHNUNG_GUIDE_URL = 'https://einvoice-api.tryouraitools.com/de-erechnung-2027/?utm_source=openvsx&utm_campaign=einvoice_ext';
+const DE_ERECHNUNG_GUIDE_URL = 'https://einvoice-api.tryouraitools.com/de-erechnung-2027/?utm_source=openvsx&utm_medium=ext&utm_campaign=einvoice_ext';
+const WEB_VALIDATOR_UTM_URL = 'https://tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=openvsx&utm_medium=ext&utm_campaign=einvoice_ext';
+const KIT_UTM_URL = 'https://tryouraitools.com/kit/?utm_source=openvsx&utm_medium=ext&utm_campaign=einvoice_ext';
 const CREEM_STARTER_PASS_9_URL = 'https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL';
 const CREEM_PRO_49_URL = 'https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2';
 
@@ -374,8 +376,8 @@ function buildSarifReport(audit, rootDir = '') {
         tool: {
           driver: {
             name: 'EU E-Invoice & XRechnung XML Validator',
-            version: '1.0.0',
-            informationUri: 'https://einvoice-api.tryouraitools.com/de-erechnung-2027/',
+            version: '1.0.1',
+            informationUri: DE_ERECHNUNG_GUIDE_URL,
           },
         },
         results,
@@ -399,6 +401,10 @@ function buildAuditMarkdownReport(audit) {
     rows.length === 0
       ? 'All detected e-invoice XML files passed structural and EN 16931 / XRechnung checks.'
       : ['| Severity | Rule | File | Location | Detail |', '| :--- | :--- | :--- | :--- | :--- |', ...rows].join('\n'),
+    '',
+    '---',
+    `- **Free Browser Peppol/EN 16931 XML Validator**: ${WEB_VALIDATOR_UTM_URL}`,
+    `- **Developer & Compliance Toolkits**: ${KIT_UTM_URL}`,
     '',
   ].join('\n');
 }

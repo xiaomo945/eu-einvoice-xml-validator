@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.3 (2026-12-26)
+- Replaced `onStartupFinished` with lazy `workspaceContains` (`*.xml`, `package.json`) and command/view triggers for instant status bar validation status.
+- Added 1-click `EU E-Invoice: Copy Manager Expense Note` command in Sidebar, quota prompt, and Command Palette for Creem VAT/PDF reimbursement.
+
+## 1.0.1 (2026-12-26)
+- Added standardized UTM-attributed deep links in manifest, README, SARIF, and Audit Markdown reports for `de-erechnung-2027`, browser `peppol-en16931-xml-validator`, and `/kit/`.
+
 ## 1.0.0 (2026-12-26)
 - Initial Open VSX, VS Code Marketplace, and GitHub Action release ahead of Germany Jan 1, 2027 § 14 UStG E-Rechnung mandate.
 - Free zero-upload local validator for UBL 2.1 (`Invoice`/`CreditNote`) and UN/CEFACT CII (`CrossIndustryInvoice` / ZUGFeRD), including ISO 13616 Mod-97 IBAN checksums, German Leitweg-ID (`BR-DE-15`), Seller Contact (`BR-DE-2`), and `BR-CO-15` tax math.
