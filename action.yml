@@ -1,5 +1,5 @@
 name: 'EU E-Invoice & XRechnung XML Validator'
-description: 'Validate German XRechnung 3.0, ZUGFeRD, Peppol BIS 3.0 & EN 16931 XML invoices in CI/CD with zero file uploads and SARIF 2.1.0 output.'
+description: 'Validate German XRechnung 3.0, ZUGFeRD, Peppol BIS 3.0 & EN 16931 XML invoices in CI with SARIF.'
 branding:
   icon: 'check-circle'
   color: 'green'
