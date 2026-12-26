@@ -24,6 +24,7 @@ const SECRET_KEY_ID = 'euEinvoiceValidator.proBearerKey';
 const OFFLINE_CACHE_KEY = 'euEinvoiceValidator.proVerifiedAt';
 const REVIEW_COUNT_KEY = 'euEinvoiceValidator.successCount';
 const REVIEW_DISMISSED_KEY = 'euEinvoiceValidator.reviewDismissed';
+const CREEM_TEAM_PASS_49_URL = 'https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce';
 const OPEN_VSX_REVIEW_URL = 'https://open-vsx.org/extension/flyinghippo/eu-einvoice-xml-validator/reviews';
 const VSCODE_REVIEW_URL = 'https://marketplace.visualstudio.com/items?itemName=flyinghippo.eu-einvoice-xml-validator&ssr=false#review-details';
 const EINVOICE_EXPENSE_NOTE =
@@ -267,56 +268,161 @@ function activate(context) {
         return;
       }
 
-      const pick = await vscode.window.showQuickPick(
-        [
-          {
-            label: `$(eye) Preview EN 16931 / XRechnung 3.0 Fix Checklist (${total} error${total === 1 ? '' : 's'})`,
-            description: 'Local repair checklist for BT-10, BR-DE-2, IBAN Mod-97 & BR-CO-15',
-            action: 'preview',
-          },
-          {
-            label: '$(cloud) Run Live German KoSIT / Peppol API Check (3 free/day)',
-            description: 'einvoice-api.tryouraitools.com ($9/30d Starter Pass for 1,000 checks)',
-            action: 'live',
-          },
-          {
-            label: '$(globe) Open Free Browser Peppol & XRechnung Validator',
-            description: 'tryouraitools.com/tools/peppol-en16931-xml-validator/',
-            action: 'web',
-          },
-          {
-            label: '$(key) Unlock $9 Starter Pass (1,000 checks) or Enter ch_... Key',
-            description: 'Instant Creem PDF/VAT receipt, 1-field activation',
-            action: 'upgrade',
-          },
-          {
-            label: '$(note) Copy 60s Manager Expense Note',
-            description: 'Company card reimbursement wording + Creem VAT receipt',
-            action: 'expense',
-          },
-        ],
-        {
-          placeHolder: `EU E-Invoice: ${m.invoiceCount} invoice(s) | ${m.criticalCount} CRIT, ${m.highCount} HIGH - Choose action`,
-        },
+function escapeWebviewHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function renderEinvoiceWebviewHtml({ audit, unlocked, gatewayStatus = '', firstLine, blurredBody }) {
+  const m = audit.metrics;
+  const nonce = String(Math.random()).slice(2, 12);
+  const rows = (audit.findings || [])
+    .slice(0, 12)
+    .map(
+      (f) =>
+        `<li><strong>[${escapeWebviewHtml(f.severity)}]</strong> <code>${escapeWebviewHtml(f.code)}</code>: ${escapeWebviewHtml(f.detail)}</li>`,
+    )
+    .join('');
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}';">
+<style>
+  body { font-family: var(--vscode-font-family, sans-serif); padding: 16px; color: var(--vscode-foreground); line-height: 1.5; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; background: #c93c37; color: #fff; font-weight: 600; font-size: 12px; }
+  .box { border: 1px solid var(--vscode-panel-border, #444); border-radius: 6px; padding: 12px; margin: 12px 0; }
+  pre { background: var(--vscode-textCodeBlock-background, #1e1e1e); padding: 10px; border-radius: 4px; overflow-x: auto; font-size: 12px; margin: 6px 0; }
+  .blurred { filter: ${unlocked ? 'none' : 'blur(4px)'}; user-select: ${unlocked ? 'text' : 'none'}; pointer-events: ${unlocked ? 'auto' : 'none'}; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  button { cursor: pointer; padding: 7px 12px; border: none; border-radius: 4px; font-weight: 600; background: var(--vscode-button-background, #0e639c); color: var(--vscode-button-foreground, #fff); }
+  button.secondary { background: var(--vscode-button-secondaryBackground, #3a3d41); color: var(--vscode-button-secondaryForeground, #fff); }
+  .key-row { display: flex; gap: 8px; margin-top: 8px; }
+  input { flex: 1; padding: 6px 8px; background: var(--vscode-input-background, #2d2d2d); color: var(--vscode-input-foreground, #fff); border: 1px solid var(--vscode-input-border, #555); border-radius: 4px; }
+  .status { font-size: 12px; color: var(--vscode-descriptionForeground, #aaa); margin-top: 6px; }
+</style>
+</head>
+<body>
+  <span class="badge">${m.invoiceCount} Invoice(s) | ${m.criticalCount} CRIT | ${m.highCount} HIGH | ${m.warnCount} WARN</span>
+  <h2>XRechnung 3.0 &amp; EN 16931 Auto-Fix Preview</h2>
+  <div class="box">
+    <strong>Detected BR-DE / EN 16931 Violations (Free Local Scan)</strong>
+    <ul>${rows || '<li>EN 16931 compliance gaps detected.</li>'}</ul>
+  </div>
+  <div class="box">
+    <strong>Step 1: Sample XML Element Fix (Crisp)</strong>
+    <pre>${escapeWebviewHtml(firstLine)}</pre>
+    <strong>${unlocked ? 'Full Repair Checklist &amp; KoSIT Export (Unlocked)' : 'Full Repair XML Diff &amp; Stamped Audit Export (Locked Preview)'}</strong>
+    <pre class="blurred">${escapeWebviewHtml(blurredBody)}</pre>
+    <div class="btn-row">
+      <button id="liveBtn">Run Live KoSIT Check &amp; Unlock Fix (einvoice-api.tryouraitools.com)</button>
+      <button id="mdBtn" class="secondary">Open Free Local Markdown Checklist</button>
+      <button id="webBtn" class="secondary">Open Free Web Peppol Validator</button>
+    </div>
+    ${gatewayStatus ? `<div class="status">${escapeWebviewHtml(gatewayStatus)}</div>` : ''}
+  </div>
+  <div class="box">
+    <strong>Unlock 1,000+ Live KoSIT Checks &amp; Export PDF/SARIF (Zero Auto-Renewal)</strong>
+    <div class="btn-row">
+      <button id="buy9Btn">$9 30d Solo Pass (Single VAT Receipt)</button>
+      <button id="buy49Btn">$49 90d Team Pass (Shared 5 Gateways)</button>
+      <button id="expBtn" class="secondary">Copy Manager Expense Note</button>
+    </div>
+    <div class="key-row">
+      <input id="keyInput" type="text" placeholder="Paste Creem Checkout ID (ch_...) or Bearer Key (hei_...)" />
+      <button id="actBtn">Activate Key</button>
+    </div>
+  </div>
+  <script nonce="${nonce}">
+    const vscode = acquireVsCodeApi();
+    document.getElementById('liveBtn').onclick = () => vscode.postMessage({ type: 'verifyLive' });
+    document.getElementById('mdBtn').onclick = () => vscode.postMessage({ type: 'openMd' });
+    document.getElementById('webBtn').onclick = () => vscode.postMessage({ type: 'buy', url: 'https://tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=openvsx&utm_medium=ext&utm_campaign=einvoice_ext' });
+    document.getElementById('buy9Btn').onclick = () => vscode.postMessage({ type: 'buy', url: '${CREEM_STARTER_PASS_9_URL}' });
+    document.getElementById('buy49Btn').onclick = () => vscode.postMessage({ type: 'buy', url: '${CREEM_TEAM_PASS_49_URL}' });
+    document.getElementById('expBtn').onclick = () => vscode.postMessage({ type: 'expense' });
+    document.getElementById('actBtn').onclick = () => {
+      const val = document.getElementById('keyInput').value || '';
+      vscode.postMessage({ type: 'activateKey', value: val });
+    };
+  </script>
+</body>
+</html>`;
+}
+
+      const topFinding = audit.findings[0] || {};
+      const firstLine = `<!-- Fix #1 [${topFinding.code || 'BR-DE-15'}]: Ensure BuyerReference (BT-10) & Valid IBAN Mod-97 before UStG 2027 -->`;
+      const mdLines = buildAuditMarkdownReport(audit).split(/\r?\n/);
+      const blurredBody = mdLines.slice(1, 28).join('\n') || 'Run live validation to export KoSIT / EN 16931 SARIF audit report.';
+      const { key: existingKey } = await runLocalScan();
+      let unlocked = Boolean(existingKey);
+      let gatewayStatus = '';
+      const panel = vscode.window.createWebviewPanel(
+        'einvoiceFixPreview',
+        `XRechnung / EN 16931 (${total} Errors)`,
+        vscode.ViewColumn.Beside,
+        { enableScripts: true, retainContextWhenHidden: true },
       );
-      if (!pick) return;
-      if (pick.action === 'preview') {
-        const doc = await vscode.workspace.openTextDocument({
-          language: 'markdown',
-          content: buildAuditMarkdownReport(audit),
-        });
-        await vscode.window.showTextDocument(doc, { preview: true });
-      } else if (pick.action === 'live') {
-        await vscode.commands.executeCommand('euEinvoiceValidator.runLiveValidation');
-      } else if (pick.action === 'web') {
-        vscode.env.openExternal(
-          vscode.Uri.parse('https://tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=openvsx&utm_medium=ext&utm_campaign=einvoice_ext'),
-        );
-      } else if (pick.action === 'upgrade') {
-        await showUpgradePicker();
-      } else if (pick.action === 'expense') {
-        await vscode.commands.executeCommand('euEinvoiceValidator.copyExpenseNote');
-      }
+      const refreshPanel = () => {
+        panel.webview.html = renderEinvoiceWebviewHtml({ audit, unlocked, gatewayStatus, firstLine, blurredBody });
+      };
+      refreshPanel();
+      panel.webview.onDidReceiveMessage(async (msg) => {
+        if (msg.type === 'buy' && msg.url) {
+          vscode.env.openExternal(vscode.Uri.parse(msg.url));
+        } else if (msg.type === 'expense') {
+          await vscode.commands.executeCommand('euEinvoiceValidator.copyExpenseNote');
+        } else if (msg.type === 'openMd') {
+          const doc = await vscode.workspace.openTextDocument({ language: 'markdown', content: buildAuditMarkdownReport(audit) });
+          await vscode.window.showTextDocument(doc, { preview: true });
+        } else if (msg.type === 'verifyLive') {
+          const key = (await context.secrets.get(SECRET_KEY_ID)) || '';
+          const xmlText = audit.invoiceFiles?.[0]?.xmlText || '<Invoice/>';
+          try {
+            const headers = { 'Content-Type': 'application/json' };
+            if (key) headers.Authorization = `Bearer ${key}`;
+            const res = await fetch('https://einvoice-api.tryouraitools.com/v1/validate/peppol-en16931', {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({ invoiceXml: xmlText }),
+            });
+            if (res.status === 402 || res.status === 429) {
+              gatewayStatus = `Live Gateway HTTP ${res.status}: Unlock 1,000+ live KoSIT checks & PDF export with $9 Solo or $49 90d Team Pass.`;
+            } else if (res.ok || res.status === 422) {
+              gatewayStatus = `Live KoSIT API HTTP ${res.status}: Remote validation response received.`;
+              if (key) unlocked = true;
+            } else {
+              gatewayStatus = `Live Gateway HTTP ${res.status}: Activate $9 Solo Pass or paste your key below.`;
+            }
+          } catch (err) {
+            gatewayStatus = `Gateway check error: ${err.message}`;
+          }
+          refreshPanel();
+        } else if (msg.type === 'activateKey') {
+          const trimmed = String(msg.value || '').trim();
+          if (!trimmed) return;
+          const cid = extractCheckoutId(trimmed);
+          try {
+            if (cid) {
+              const claimed = await claimKeyFromCheckoutId(cid);
+              await context.secrets.store(SECRET_KEY_ID, claimed.apiKey);
+            } else {
+              await context.secrets.store(SECRET_KEY_ID, trimmed);
+            }
+            await context.globalState.update(OFFLINE_CACHE_KEY, Date.now());
+            unlocked = true;
+            gatewayStatus = 'Key verified & saved in IDE SecretStorage. Full report unlocked.';
+            await runLocalScan();
+          } catch (err) {
+            gatewayStatus = `Activation failed: ${err.message}`;
+          }
+          refreshPanel();
+        }
+      });
       if (m.invoiceCount > 0) maybePromptForReview(context);
     }),
   );

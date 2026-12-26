@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5 (2026-12-26)
+- Upgraded StatusBar click into an interactive EN 16931 / XRechnung 3.0 Auto-Fix Webview Panel (`createWebviewPanel`) with CSS-blurred XML repair preview, 1-click live `einvoice-api.tryouraitools.com` check, `$9` 30d Solo / `$49` 90d Team Pass Creem checkouts, and inline `ch_...` activation.
+- Tightened marketplace description (`<=180` chars) and `10` focused keywords (`KB_20` ASO alignment).
+
 ## 1.0.4 (2026-12-26)
 - Added lazy `onLanguage:xml` activation + active/opened XML file auto-scan so opening a single e-invoice file highlights XRechnung/EN 16931 errors in the Status Bar with zero popups.
 - Upgraded Status Bar click action into a 1-click Repair Checklist Preview, Live KoSIT Validation, Browser Peppol Validator, and $9 Pass / Expense Note QuickPick.
