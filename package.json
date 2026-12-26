@@ -2,14 +2,14 @@
   "name": "eu-einvoice-xml-validator",
   "displayName": "EU E-Invoice & XRechnung XML Validator",
   "description": "Zero-upload local XML validator for German XRechnung 3.0, ZUGFeRD, Peppol BIS 3.0 & EN 16931 (UBL 2.1 / CII) ahead of Jan 1, 2027 §14 UStG mandate, with optional live KoSIT API & SARIF export.",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "publisher": "flyinghippo",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/xiaomo945/eu-einvoice-xml-validator.git"
   },
-  "homepage": "https://einvoice-api.tryouraitools.com/de-erechnung-2027/",
+  "homepage": "https://einvoice-api.tryouraitools.com/de-erechnung-2027/?utm_source=openvsx&utm_medium=ext&utm_campaign=einvoice_ext",
   "icon": "media/icon.png",
   "engines": {
     "vscode": "^1.85.0"
@@ -23,11 +23,16 @@
     "zugferd",
     "e-rechnung",
     "einvoice",
+    "en-16931",
     "en16931",
-    "ubl",
-    "xml-validator",
     "peppol",
-    "germany-tax",
+    "peppol-bis",
+    "ubl-2.1",
+    "cii",
+    "kosit",
+    "b2b-rechnung",
+    "ustg-2027",
+    "xml-validator",
     "shopify-eu"
   ],
   "activationEvents": [

@@ -86,18 +86,24 @@ test('validateXmlWithLiveApi handles 422 violations, 402 quota exceeded, 1-step 
 
   const audit = summarizeAudit([{ filePath: 'inv.xml', format: 'UBL 2.1 Invoice (380)' }], live.liveFindings);
   assert.equal(buildSarifReport(audit).version, '2.1.0');
-  assert.ok(buildAuditMarkdownReport(audit).includes('BR-DE-15'));
+  const md = buildAuditMarkdownReport(audit);
+  assert.ok(md.includes('BR-DE-15'));
+  assert.ok(md.includes('tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=openvsx&utm_medium=ext&utm_campaign=einvoice_ext'));
+  assert.ok(md.includes('tryouraitools.com/kit/?utm_source=openvsx&utm_medium=ext&utm_campaign=einvoice_ext'));
 });
 
 test('package.json and README follow strict Track B isolation and zero forbidden terms', () => {
   const pkg = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '..', 'package.json'), 'utf8'));
   assert.equal(pkg.publisher, 'flyinghippo');
   assert.equal(pkg.name, 'eu-einvoice-xml-validator');
-  assert.ok(pkg.homepage.includes('einvoice-api.tryouraitools.com'));
+  assert.equal(pkg.version, '1.0.2');
+  assert.ok(pkg.homepage.includes('utm_source=openvsx&utm_medium=ext&utm_campaign=einvoice_ext'));
   assert.ok(CREEM_STARTER_PASS_9_URL.includes('prod_2yrRHr0OZdowtBmDmryynL'));
   assert.ok(CREEM_PRO_49_URL.includes('prod_7O6FEwgIIW0GwdAYcWuif2'));
 
   const readme = fs.readFileSync(path.resolve(import.meta.dirname, '..', 'README.md'), 'utf8');
+  assert.ok(readme.includes('tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=openvsx&utm_medium=ext&utm_campaign=einvoice_ext'));
+  assert.ok(readme.includes('tryouraitools.com/kit/?utm_source=openvsx&utm_medium=ext&utm_campaign=einvoice_ext'));
   const redlineRx = new RegExp(['perm' + 'anent', 'life' + 'time', 'for' + 'ever', ['useaitools', 'me'].join('\\.'), '\\u2014'].join('|'), 'i');
   assert.equal(redlineRx.test(readme), false);
 });
