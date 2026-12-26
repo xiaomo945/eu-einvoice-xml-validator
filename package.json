@@ -1,0 +1,83 @@
+{
+  "name": "eu-einvoice-xml-validator",
+  "displayName": "EU E-Invoice & XRechnung XML Validator",
+  "description": "Zero-upload local XML validator for German XRechnung 3.0, ZUGFeRD, Peppol BIS 3.0 & EN 16931 (UBL 2.1 / CII) ahead of Jan 1, 2027 §14 UStG mandate, with optional live KoSIT API & SARIF export.",
+  "version": "1.0.0",
+  "publisher": "flyinghippo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaomo945/eu-einvoice-xml-validator.git"
+  },
+  "homepage": "https://einvoice-api.tryouraitools.com/de-erechnung-2027/",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "xrechnung",
+    "zugferd",
+    "e-rechnung",
+    "einvoice",
+    "en16931",
+    "ubl",
+    "xml-validator",
+    "peppol",
+    "germany-tax",
+    "shopify-eu"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "scripts": {
+    "test": "node --test tests/validator.test.mjs",
+    "package": "node scripts/build-vsix.mjs",
+    "lint:cli": "node src/cli.js"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "eu-einvoice-xml-validator",
+          "title": "EU E-Invoice Validator",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "eu-einvoice-xml-validator": [
+        {
+          "id": "euEinvoiceValidatorView",
+          "name": "XRechnung & EN 16931 Audit"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "euEinvoiceValidator.scanWorkspace",
+        "title": "EU E-Invoice: Validate Local XML Invoices (Free)"
+      },
+      {
+        "command": "euEinvoiceValidator.runLiveValidation",
+        "title": "EU E-Invoice: Run Live EN 16931 / XRechnung 3.0 API & Export SARIF"
+      },
+      {
+        "command": "euEinvoiceValidator.activateKey",
+        "title": "EU E-Invoice: Enter License Key or Creem Checkout ID"
+      },
+      {
+        "command": "euEinvoiceValidator.openUpgrade",
+        "title": "EU E-Invoice: Unlock $9 Starter Pass or $49/mo Pro"
+      },
+      {
+        "command": "euEinvoiceValidator.clearKey",
+        "title": "EU E-Invoice: Clear Saved Pro Key"
+      }
+    ]
+  }
+}
