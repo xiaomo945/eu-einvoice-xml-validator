@@ -2,6 +2,11 @@
 
 ![EU E-Invoice & XRechnung XML Validator](media/banner.png)
 
+- **Install on VS Code Marketplace**: [marketplace.visualstudio.com/items?itemName=flyinghippo.eu-einvoice-xml-validator](https://marketplace.visualstudio.com/items?itemName=flyinghippo.eu-einvoice-xml-validator)
+- **Install on Open VSX (Cursor / Windsurf / VSCodium)**: [open-vsx.org/extension/flyinghippo/eu-einvoice-xml-validator](https://open-vsx.org/extension/flyinghippo/eu-einvoice-xml-validator)
+- **GitHub Marketplace Action**: [github.com/marketplace/actions/eu-e-invoice-xrechnung-xml-validator](https://github.com/marketplace/actions/eu-e-invoice-xrechnung-xml-validator)
+- **Free Companion Web Tool**: [tryouraitools.com/tools/peppol-en16931-xml-validator/](https://tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=github&utm_medium=readme&utm_campaign=einvoice_ext)
+
 Validate **German XRechnung 3.0, ZUGFeRD, Peppol BIS 3.0 & EN 16931 (UBL 2.1 / CII)** XML invoices directly inside Cursor, Windsurf, and VS Code ahead of the **January 1, 2027 Germany § 14 UStG (`800,000 EUR`) E-Rechnung mandate** with zero client invoice uploads. Company card friendly: instant Creem PDF/VAT receipt.
 
 > **Free Local Validation + Optional Live EN 16931 / KoSIT API (1-Field IDE Key Activation, No Account Required):**
