@@ -4,6 +4,8 @@
 
 ![EU E-Invoice & XRechnung XML Validator](media/banner.png)
 
+![EU E-Invoice & XRechnung XML Validator 30s Demo](media/demo-30s.gif)
+
 - **Install on VS Code Marketplace**: [marketplace.visualstudio.com/items?itemName=flyinghippo.eu-einvoice-xml-validator](https://marketplace.visualstudio.com/items?itemName=flyinghippo.eu-einvoice-xml-validator)
 - **Install on Open VSX (Cursor / Windsurf / VSCodium)**: [open-vsx.org/extension/flyinghippo/eu-einvoice-xml-validator](https://open-vsx.org/extension/flyinghippo/eu-einvoice-xml-validator)
 - **Free Companion Web Tool**: [tryouraitools.com/tools/peppol-en16931-xml-validator/](https://tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=openvsx&utm_medium=ext&utm_campaign=einvoice_ext)

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.7 (2026-12-29)
+- Added 30-second silent looping demo GIF (`media/demo-30s.gif`, `1280x720`) above the fold showcasing Germany Jan 1, 2027 § 14 UStG (`BR-DE-15`, `BR-CO-15`, IBAN Mod-97), EN 16931 / XRechnung 3.0.2 / KSeF FA(3), and `$0` / `2 free/day` / `$9` Solo / `$49` Team flow.
+- Backfilled missing `1.0.6` changelog header below.
+
+## 1.0.6 (2026-12-29)
+- Unified above-the-fold pricing and quota copy to `2 free calls/day per IP`, `$9` 30d Solo Pass (`prod_2yrRHr0OZdowtBmDmryynL`, zero auto-renew), and `$49` 90d Team Pass (`prod_1CENIyBiLdpYRZkObnGTce`, up to 5 devs, 15,000 calls, zero auto-renew); removed stale `$49/mo` (`prod_7O6F`) and `3/day` offers.
+
 ## 1.0.5 (2026-12-26)
 - Upgraded StatusBar click into an interactive EN 16931 / XRechnung 3.0 Auto-Fix Webview Panel (`createWebviewPanel`) with CSS-blurred XML repair preview, 1-click live `einvoice-api.tryouraitools.com` check, `$9` 30d Solo / `$49` 90d Team Pass Creem checkouts, and inline `ch_...` activation.
 - Tightened marketplace description (`<=180` chars) and `10` focused keywords (`KB_20` ASO alignment).

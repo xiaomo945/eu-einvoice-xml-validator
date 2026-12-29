@@ -2,7 +2,7 @@
   "name": "eu-einvoice-xml-validator",
   "displayName": "EU E-Invoice & XRechnung XML Validator",
   "description": "Free local XRechnung 3.0, ZUGFeRD & EN 16931 XML validator (+ 2 free calls/day per IP). Optional $9 30d Solo / $49 90d Team Pass (zero auto-renew, 5 devs, 15,000 calls) for KoSIT API & CI.",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "publisher": "flyinghippo",
   "license": "MIT",
   "repository": {
