@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.8 (2026-12-29)
+- Synced IDE Webview and expense note with `einvoice-api` (`#463`): bilingual EN/DE `EU VAT Invoice / Betriebsausgaben-Beleg` note, accurate Germany `>800.000 EUR` (2027-01-01) / `<=800k` (2028-01-01) scope note, live rendering of `402` `patch_preview` & `checkout_note`, and non-coding `EXP-001` n8n XRechnung Blueprint link.
+
 ## 1.0.7 (2026-12-29)
 - Added 30-second silent looping demo GIF (`media/demo-30s.gif`, `1280x720`) above the fold showcasing Germany Jan 1, 2027 § 14 UStG (`BR-DE-15`, `BR-CO-15`, IBAN Mod-97), EN 16931 / XRechnung 3.0.2 / KSeF FA(3), and `$0` / `2 free/day` / `$9` Solo / `$49` Team flow.
 - Backfilled missing `1.0.6` changelog header below.

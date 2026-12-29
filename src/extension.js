@@ -27,8 +27,9 @@ const REVIEW_DISMISSED_KEY = 'euEinvoiceValidator.reviewDismissed';
 const CREEM_TEAM_PASS_49_URL = 'https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce';
 const OPEN_VSX_REVIEW_URL = 'https://open-vsx.org/extension/flyinghippo/eu-einvoice-xml-validator/reviews';
 const VSCODE_REVIEW_URL = 'https://marketplace.visualstudio.com/items?itemName=flyinghippo.eu-einvoice-xml-validator&ssr=false#review-details';
+const EXP001_N8N_CREEM_URL = 'https://www.creem.io/product/prod_47cytc2hCWUxMnOO0W0FTF';
 const EINVOICE_EXPENSE_NOTE =
-  'Subject: Compliance Approval - EU E-Invoice & XRechnung Validator ($9 30d Solo / $49 90d Team Creem VAT Receipt)\n\nHi Manager,\nGermany 2027 § 14 UStG E-Rechnung rules mandate EN 16931 / XRechnung 3.0 compliance. Can I expense the $9 30-Day Starter Pass (1,000 live KoSIT/EN 16931 checks) or $49 90d Team Pass (5 devs, 15,000 calls, zero auto-renew) via Creem? Instant PDF/VAT receipt included.';
+  'Subject: Betriebsausgaben-Beleg / Compliance Approval - EU E-Invoice & XRechnung Validator ($9 30d Solo / $49 90d Team)\n\nHi / Hallo,\nGermany § 14 UStG E-Rechnung rules mandate issuance for >800.000 EUR turnover starting 2027-01-01 (<=800k EUR transition until 2028-01-01). Requesting approval for the $9 30-Day Solo Pass (1,000 live checks) or $49 90-Day Team Pass (5 devs, 15,000 shared checks, zero auto-renew) via Creem MoR. Auto-emailed EU VAT invoice / Betriebsausgaben-Beleg included. Technical preflight only, no tax/legal advice.';
 
 async function maybePromptForReview(context) {
   try {
@@ -327,10 +328,12 @@ function renderEinvoiceWebviewHtml({ audit, unlocked, gatewayStatus = '', firstL
   </div>
   <div class="box">
     <strong>Unlock 1,000+ Live KoSIT Checks &amp; Export PDF/SARIF (Zero Auto-Renewal)</strong>
+    <div style="font-size:12px;color:#9ca3af;margin:6px 0">EU VAT Invoice / Betriebsausgaben-Beleg via Creem MoR. Ab 01.01.2027 Pflicht &gt;800.000 EUR Umsatz (&le;800k bis 01.01.2028). Technischer Check, keine Steuer-/Rechtsberatung.</div>
     <div class="btn-row">
-      <button id="buy9Btn">$9 30d Solo Pass (Single VAT Receipt)</button>
+      <button id="buy9Btn">$9 30d Solo Pass (EU VAT / Beleg)</button>
       <button id="buy49Btn">$49 90d Team Pass (Shared 5 Gateways)</button>
-      <button id="expBtn" class="secondary">Copy Manager Expense Note</button>
+      <button id="expBtn" class="secondary">Copy EN/DE Beleg Note</button>
+      <button id="n8nBtn" class="secondary">n8n XRechnung Blueprints ($49)</button>
     </div>
     <div class="key-row">
       <input id="keyInput" type="text" placeholder="Paste Creem Checkout ID (ch_...) or Bearer Key (hei_...)" />
@@ -345,6 +348,7 @@ function renderEinvoiceWebviewHtml({ audit, unlocked, gatewayStatus = '', firstL
     document.getElementById('buy9Btn').onclick = () => vscode.postMessage({ type: 'buy', url: '${CREEM_STARTER_PASS_9_URL}' });
     document.getElementById('buy49Btn').onclick = () => vscode.postMessage({ type: 'buy', url: '${CREEM_TEAM_PASS_49_URL}' });
     document.getElementById('expBtn').onclick = () => vscode.postMessage({ type: 'expense' });
+    document.getElementById('n8nBtn').onclick = () => vscode.postMessage({ type: 'buy', url: '${EXP001_N8N_CREEM_URL}' });
     document.getElementById('actBtn').onclick = () => {
       const val = document.getElementById('keyInput').value || '';
       vscode.postMessage({ type: 'activateKey', value: val });
@@ -391,7 +395,11 @@ function renderEinvoiceWebviewHtml({ audit, unlocked, gatewayStatus = '', firstL
               body: JSON.stringify({ invoiceXml: xmlText }),
             });
             if (res.status === 402 || res.status === 429) {
-              gatewayStatus = `Live Gateway HTTP ${res.status}: Unlock 1,000+ live KoSIT checks & PDF export with $9 Solo or $49 90d Team Pass.`;
+              const d = await res.json().catch(() => ({}));
+              const note = d.checkout_note || 'One-time payment via Creem (MoR). Auto-emailed EU VAT invoice / Betriebsausgaben-Beleg. Zero auto-renewal.';
+              const hint = d.de_hint ? `\n${d.de_hint}` : '';
+              const prev = d.patch_preview ? `\nPreview:\n${d.patch_preview}` : '';
+              gatewayStatus = `Live Gateway HTTP ${res.status}: Unlock 1,000+ live checks ($9 Solo / $49 90d Team). ${note}${hint}${prev}`;
             } else if (res.ok || res.status === 422) {
               gatewayStatus = `Live KoSIT API HTTP ${res.status}: Remote validation response received.`;
               if (key) unlocked = true;
