@@ -96,10 +96,10 @@ test('package.json and README follow strict Track B isolation and zero forbidden
   const pkg = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '..', 'package.json'), 'utf8'));
   assert.equal(pkg.publisher, 'flyinghippo');
   assert.equal(pkg.name, 'eu-einvoice-xml-validator');
-  assert.equal(pkg.version, '1.0.5');
+  assert.equal(pkg.version, '1.0.6');
   assert.ok(pkg.homepage.includes('utm_source=openvsx&utm_medium=ext&utm_campaign=einvoice_ext'));
   assert.ok(CREEM_STARTER_PASS_9_URL.includes('prod_2yrRHr0OZdowtBmDmryynL'));
-  assert.ok(CREEM_PRO_49_URL.includes('prod_7O6FEwgIIW0GwdAYcWuif2'));
+  assert.ok(CREEM_PRO_49_URL.includes('prod_1CENIyBiLdpYRZkObnGTce'));
 
   const readme = fs.readFileSync(path.resolve(import.meta.dirname, '..', 'README.md'), 'utf8');
   assert.ok(readme.includes('tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=openvsx&utm_medium=ext&utm_campaign=einvoice_ext'));

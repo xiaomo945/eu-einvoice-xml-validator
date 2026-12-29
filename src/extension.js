@@ -28,7 +28,7 @@ const CREEM_TEAM_PASS_49_URL = 'https://www.creem.io/product/prod_1CENIyBiLdpYRZ
 const OPEN_VSX_REVIEW_URL = 'https://open-vsx.org/extension/flyinghippo/eu-einvoice-xml-validator/reviews';
 const VSCODE_REVIEW_URL = 'https://marketplace.visualstudio.com/items?itemName=flyinghippo.eu-einvoice-xml-validator&ssr=false#review-details';
 const EINVOICE_EXPENSE_NOTE =
-  'Subject: Compliance Approval - EU E-Invoice & XRechnung Validator ($9 Pass / $49/mo Creem VAT Receipt)\n\nHi Manager,\nGermany 2027 § 14 UStG E-Rechnung rules mandate EN 16931 / XRechnung 3.0 compliance. Can I expense the $9 30-Day Starter Pass (1,000 live KoSIT/EN 16931 checks) or $49/mo Pro via Creem? Instant PDF/VAT receipt included.';
+  'Subject: Compliance Approval - EU E-Invoice & XRechnung Validator ($9 30d Solo / $49 90d Team Creem VAT Receipt)\n\nHi Manager,\nGermany 2027 § 14 UStG E-Rechnung rules mandate EN 16931 / XRechnung 3.0 compliance. Can I expense the $9 30-Day Starter Pass (1,000 live KoSIT/EN 16931 checks) or $49 90d Team Pass (5 devs, 15,000 calls, zero auto-renew) via Creem? Instant PDF/VAT receipt included.';
 
 async function maybePromptForReview(context) {
   try {
@@ -84,8 +84,8 @@ class EinvoiceTreeProvider {
     if (el) return [];
     const items = [
       new EinvoiceItem(
-        this.hasProKey ? 'Tier: PRO API ACTIVE' : 'Tier: FREE (Local + 3/day Live EN 16931)',
-        this.hasProKey ? 'Click to update Pro key' : 'Unlock $9 Pass or $49/mo',
+        this.hasProKey ? 'Tier: PRO API ACTIVE' : 'Tier: FREE (Local + 2/day per IP Live EN 16931)',
+        this.hasProKey ? 'Click to update Pro key' : 'Unlock $9 Solo (30d) / $49 Team (90d)',
         { command: this.hasProKey ? 'euEinvoiceValidator.activateKey' : 'euEinvoiceValidator.openUpgrade', title: 'Manage Plan' },
       ),
       ...(!this.hasProKey
@@ -163,7 +163,7 @@ async function showUpgradePicker() {
   const pick = await vscode.window.showQuickPick(
     [
       { label: '30-Day Starter Pass ($9 via Creem - Best for Testing)', description: '1,000 live EN 16931 / XRechnung 3.0 API validations', url: CREEM_STARTER_PASS_9_URL },
-      { label: 'Starter Monthly Pro ($49/mo via Creem)', description: '10,000 live validations/mo + CI/CD automation', url: CREEM_PRO_49_URL },
+      { label: '90-Day Team Pass ($49 one-time via Creem, zero auto-renew)', description: 'Up to 5 devs, 15,000 live checks shared across 5 gateways', url: CREEM_PRO_49_URL },
       { label: 'Germany 2027 E-Rechnung Checklist & Docs', description: 'einvoice-api.tryouraitools.com/de-erechnung-2027/', url: DE_ERECHNUNG_GUIDE_URL },
       { label: 'Already paid? Claim Bearer Key online', description: 'Verify Creem checkout_id in 1 second', url: KEY_CLAIM_URL },
     ],
@@ -495,7 +495,7 @@ function renderEinvoiceWebviewHtml({ audit, unlocked, gatewayStatus = '', firstL
         } catch (err) {
           if (err.quotaExceeded) {
             const choice = await vscode.window.showInformationMessage(
-              'Free sandbox limit (3/day) reached on einvoice-api.tryouraitools.com. Unlock 1,000 live EN 16931 / XRechnung 3.0 checks with the $9 30-Day Starter Pass.',
+              'Free sandbox limit (2 free calls/day per IP) reached on einvoice-api.tryouraitools.com. Unlock 1,000 live EN 16931 / XRechnung 3.0 checks with the $9 30-Day Starter Pass.',
               'Get $9 Starter Pass',
               'Enter License Key',
               'Copy Expense Note',

@@ -10,7 +10,7 @@ const DE_ERECHNUNG_GUIDE_URL = 'https://einvoice-api.tryouraitools.com/de-erechn
 const WEB_VALIDATOR_UTM_URL = 'https://tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=openvsx&utm_medium=ext&utm_campaign=einvoice_ext';
 const KIT_UTM_URL = 'https://tryouraitools.com/kit/?utm_source=openvsx&utm_medium=ext&utm_campaign=einvoice_ext';
 const CREEM_STARTER_PASS_9_URL = 'https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL';
-const CREEM_PRO_49_URL = 'https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2';
+const CREEM_PRO_49_URL = 'https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce';
 
 function isEinvoiceXmlText(xmlText) {
   const s = String(xmlText || '');
@@ -320,7 +320,7 @@ async function validateXmlWithLiveApi(filePath, xmlText, apiKey = '', { fetchImp
     data = null;
   }
   if (res.status === 402 || res.status === 429) {
-    const err = new Error(data?.message || 'Free daily sandbox quota reached (3/day). Unlock 1,000 checks with the $9 30-Day Starter Pass.');
+    const err = new Error(data?.message || 'Free daily sandbox quota reached (2 free calls/day per IP). Unlock 1,000 checks with the $9 30-Day Starter Pass.');
     err.quotaExceeded = true;
     err.httpStatus = res.status;
     throw err;
