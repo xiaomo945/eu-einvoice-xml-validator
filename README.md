@@ -35,7 +35,7 @@ npm test
 npm run package
 ```
 
-Also covers **Factur-X / ZUGFeRD** (EN 16931 CII XML profile checks alongside XRechnung and Peppol BIS 3.0).
+Covers **ZUGFeRD** (EN 16931 CII XML, the shared XML format used by Factur-X) alongside XRechnung and Peppol BIS 3.0.
 
 ## Feedback & Reviews
 
