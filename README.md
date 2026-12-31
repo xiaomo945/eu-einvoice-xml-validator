@@ -34,3 +34,9 @@ Validate **German XRechnung 3.0, ZUGFeRD, Peppol BIS 3.0 & EN 16931 (UBL 2.1 / C
 npm test
 npm run package
 ```
+
+Also covers **Factur-X / ZUGFeRD** (EN 16931 CII XML profile checks alongside XRechnung and Peppol BIS 3.0).
+
+## Feedback & Reviews
+
+Found a real issue caught before CI/prod? Please [leave a quick review on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=flyinghippo.eu-einvoice-xml-validator&ssr=false#review-details) (or open a GitHub issue) so we can prioritize new checks.
