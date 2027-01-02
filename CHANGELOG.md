@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.9 (2027-01-02)
+- Added top-of-README & Webview header conversion bar separating Browser Free Score (`$9 72h web pass option`) from Hosted KoSIT/MCP (`$9 30d Solo`, `$49 90d Team`, zero auto-renew, excludes `eu-trade-api.tryouraitools.com`).
+- Added `stderr`-only next-step footer in `src/cli.js` (zero stdout pollution) and added `factur-x` marketplace keyword.
+
 ## 1.0.8 (2026-12-29)
 - Synced IDE Webview and expense note with `einvoice-api` (`#463`): bilingual EN/DE `EU VAT Invoice / Betriebsausgaben-Beleg` note, accurate Germany `>800.000 EUR` (2027-01-01) / `<=800k` (2028-01-01) scope note, live rendering of `402` `patch_preview` & `checkout_note`, and non-coding `EXP-001` n8n XRechnung Blueprint link.
 

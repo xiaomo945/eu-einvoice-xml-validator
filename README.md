@@ -1,6 +1,6 @@
 # EU E-Invoice & XRechnung XML Validator (Open VSX, VS Code & GitHub Action)
 
-> **$0 unlimited local XML scan** + **2 free calls/day per IP** live EN 16931 / KoSIT check | **$9 30d Solo Pass** ([Get $9](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL)) · **$49 90d Team Pass** (5 devs, 15,000 calls, zero auto-renew, shared across 5 gateways: [Get $49](https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce)) · [Claim / Copy mcp.json](https://einvoice-api.tryouraitools.com/claim) · [GitHub Action CI](https://github.com/marketplace/actions/eu-e-invoice-xrechnung-xml-validator)
+> **Free Local XML Scan** (files stay on disk) | **[Free Browser Score + $9 72h Web Pass](https://tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=github&utm_medium=readme_top&utm_campaign=einvoice_ext)** | **[$9 30d Hosted MCP Solo (1,000 calls)](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL)** · **[$49 90d Team Pass (5 devs, 15,000 calls)](https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce)** (one-time, zero auto-renew, shared across 5 Track B gateways; excludes `eu-trade-api.tryouraitools.com`) · **[Claim API Key / mcp.json](https://einvoice-api.tryouraitools.com/claim)** · **[GitHub Action CI](https://github.com/marketplace/actions/eu-e-invoice-xrechnung-xml-validator)**
 
 ![EU E-Invoice & XRechnung XML Validator](media/banner.png)
 

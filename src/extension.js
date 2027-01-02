@@ -308,6 +308,9 @@ function renderEinvoiceWebviewHtml({ audit, unlocked, gatewayStatus = '', firstL
 </style>
 </head>
 <body>
+  <div style="font-size:12px;border:1px solid #047857;background:#064e3b;color:#ecfdf5;padding:8px 10px;border-radius:6px;margin-bottom:10px">
+    <strong>Local scan is $0.</strong> Web: <a href="#" id="topWebLink" style="color:#6ee7b7">Free Browser Score ($9 72h web pass option)</a> &middot; Hosted KoSIT/MCP: <a href="#" id="topSoloLink" style="color:#6ee7b7">$9 30d Solo (1,000 calls, zero auto-renew)</a> &middot; <a href="#" id="topTeamLink" style="color:#6ee7b7">$49 90d Team (5 devs)</a>
+  </div>
   <span class="badge">${m.invoiceCount} Invoice(s) | ${m.criticalCount} CRIT | ${m.highCount} HIGH | ${m.warnCount} WARN</span>
   <h2>XRechnung 3.0 &amp; EN 16931 Auto-Fix Preview</h2>
   <div class="box">
@@ -344,7 +347,10 @@ function renderEinvoiceWebviewHtml({ audit, unlocked, gatewayStatus = '', firstL
     const vscode = acquireVsCodeApi();
     document.getElementById('liveBtn').onclick = () => vscode.postMessage({ type: 'verifyLive' });
     document.getElementById('mdBtn').onclick = () => vscode.postMessage({ type: 'openMd' });
-    document.getElementById('webBtn').onclick = () => vscode.postMessage({ type: 'buy', url: 'https://tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=openvsx&utm_medium=ext&utm_campaign=einvoice_ext' });
+    document.getElementById('webBtn').onclick = () => vscode.postMessage({ type: 'buy', url: 'https://tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=vscode_mkt&utm_medium=ext&utm_campaign=einvoice_ext' });
+    document.getElementById('topWebLink').onclick = (e) => { e.preventDefault(); vscode.postMessage({ type: 'buy', url: 'https://tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=vscode_mkt&utm_medium=webview_top&utm_campaign=einvoice_ext' }); };
+    document.getElementById('topSoloLink').onclick = (e) => { e.preventDefault(); vscode.postMessage({ type: 'buy', url: '${CREEM_STARTER_PASS_9_URL}' }); };
+    document.getElementById('topTeamLink').onclick = (e) => { e.preventDefault(); vscode.postMessage({ type: 'buy', url: '${CREEM_TEAM_PASS_49_URL}' }); };
     document.getElementById('buy9Btn').onclick = () => vscode.postMessage({ type: 'buy', url: '${CREEM_STARTER_PASS_9_URL}' });
     document.getElementById('buy49Btn').onclick = () => vscode.postMessage({ type: 'buy', url: '${CREEM_TEAM_PASS_49_URL}' });
     document.getElementById('expBtn').onclick = () => vscode.postMessage({ type: 'expense' });
